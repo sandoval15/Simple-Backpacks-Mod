@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "whatareyouvotingfor:armadillo_scute"
+    },
+    "b": {
+      "item": "minecraft:gold_ingot"
+    },
+    "c": {
+      "item": "minecraft:string"
+    },
+    "d": {
+      "tag": "forge:chests/wooden"
+    }
+  },
+  "result": {
+    "item": "simplebackpacks:armored_backpack",
+    "count": 1
+  }
+}

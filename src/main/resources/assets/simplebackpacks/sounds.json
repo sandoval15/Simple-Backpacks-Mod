@@ -1,0 +1,14 @@
+{
+  "armadillosound": {
+    "sounds": [
+      {
+        "name": "simplebackpacks:audioarmadillo1_a02",
+        "stream": false
+      },
+      {
+        "name": "simplebackpacks:audioarmadillo2_a02",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "simplebackpacks:ravager_leather"
+    }
+  },
+  "result": {
+    "item": "minecraft:leather",
+    "count": 4
+  }
+}

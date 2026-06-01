@@ -1,0 +1,10 @@
+{
+  "type": "simplebackpacks:simplebackpacks_loot_modifier",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/ravager"
+    }
+  ],
+  "lootTable": "simplebackpacks:entities/ravager_leather"
+}

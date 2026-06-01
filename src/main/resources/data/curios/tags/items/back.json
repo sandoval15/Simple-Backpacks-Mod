@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "simplebackpacks:backpack",
+    "simplebackpacks:big_backpack",
+    "simplebackpacks:armored_backpack",
+    "simplebackpacks:ender_backpack"
+  ]
+}

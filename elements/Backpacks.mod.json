@@ -1,0 +1,11 @@
+{
+  "_fv": 66,
+  "_type": "tab",
+  "definition": {
+    "name": "Backpacks",
+    "icon": {
+      "value": "CUSTOM:Backpack"
+    },
+    "showSearch": false
+  }
+}

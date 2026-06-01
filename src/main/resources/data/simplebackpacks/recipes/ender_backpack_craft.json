@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "eee"
+  ],
+  "key": {
+    "a": {
+      "item": "simplebackpacks:ravager_leather"
+    },
+    "b": {
+      "item": "minecraft:ender_eye"
+    },
+    "c": {
+      "item": "minecraft:chain"
+    },
+    "d": {
+      "item": "minecraft:ender_chest"
+    },
+    "e": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "simplebackpacks:ender_backpack",
+    "count": 1
+  }
+}
