@@ -1,5 +1,5 @@
 {
-  "type": "simplebackpacks:simplebackpacks_loot_modifier",
+  "type": "simplebackpacks:add_loot_table",
   "conditions": [
     {
       "condition": "forge:loot_table_id",
