@@ -13,7 +13,7 @@ Mod de mochilas para **Minecraft 1.20.1** (Forge). Las mochilas se llevan en la 
 | Armored Backpack | 39 | +6 de armadura mientras se lleva puesta |
 | Ender Backpack | 27 + 27 | Incluye el cofre de Ender del jugador |
 | Ravager Leather | — | La suelta el Ravager |
-| Pocket Inventory | — | Encantamiento de tesoro: permite abrir la mochila desde la mano y llevarla llena en el inventario |
+| Pocket Inventory | — | Encantamiento de tesoro: permite abrir la mochila desde la mano y llevarla llena en el inventario. Solo se obtiene como libro encantado en cofres de estructuras del End (2 % por cofre) |
 
 - **B** (configurable) abre la mochila de la espalda.
 - Una mochila con objetos y sin *Pocket Inventory* no se puede llevar en el inventario: se equipa sola en la

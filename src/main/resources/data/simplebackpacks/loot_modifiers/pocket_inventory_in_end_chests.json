@@ -1,0 +1,15 @@
+{
+  "type": "simplebackpacks:add_loot_table",
+  "conditions": [
+    {
+      "condition": "simplebackpacks:chest_loot"
+    },
+    {
+      "condition": "minecraft:location_check",
+      "predicate": {
+        "dimension": "minecraft:the_end"
+      }
+    }
+  ],
+  "lootTable": "simplebackpacks:inject/pocket_inventory_book"
+}

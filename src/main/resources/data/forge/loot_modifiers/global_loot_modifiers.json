@@ -1,6 +1,7 @@
 {
+  "replace": false,
   "entries": [
-    "simplebackpacks:ravager_drop_leather"
-  ],
-  "replace": false
+    "simplebackpacks:ravager_drop_leather",
+    "simplebackpacks:pocket_inventory_in_end_chests"
+  ]
 }

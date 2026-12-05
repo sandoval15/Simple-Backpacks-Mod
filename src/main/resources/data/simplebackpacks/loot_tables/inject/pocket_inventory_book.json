@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.02
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "enchantments": [
+                "simplebackpacks:pocket_inventory"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "simplebackpacks:inject/pocket_inventory_book"
+}
