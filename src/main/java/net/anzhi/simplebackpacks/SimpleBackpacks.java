@@ -31,6 +31,7 @@ public class SimpleBackpacks {
         ModEnchantments.REGISTRY.register(modBus);
         ModCreativeTabs.REGISTRY.register(modBus);
         ModLootModifiers.REGISTRY.register(modBus);
+        ModLootModifiers.CONDITIONS.register(modBus);
 
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::enqueueIMC);
