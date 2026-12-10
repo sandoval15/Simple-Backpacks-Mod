@@ -8,10 +8,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
+/** Generic so a single screen serves every backpack menu subclass. */
+public class BackpackScreen<M extends BackpackMenu> extends AbstractContainerScreen<M> {
     private final ResourceLocation texture;
 
-    public BackpackScreen(BackpackMenu menu, Inventory playerInventory, Component title) {
+    public BackpackScreen(M menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.texture = SimpleBackpacks.id("textures/screens/" + menu.getBackpackType().guiTexture() + ".png");
         this.imageWidth = 176;

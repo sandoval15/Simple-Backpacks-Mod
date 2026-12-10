@@ -3,9 +3,13 @@
   "subtitles.armadillosound": "",
   "item.simplebackpacks.ravager_leather": "Ravager Leather",
   "key.simplebackpacks.open_backpack_button": "Open Backpack Button",
-  "item.simplebackpacks.big_backpack": "Big Backpack",
-  "enchantment.simplebackpacks.pocket_inventory": "Pocket Inventory",
   "item.simplebackpacks.backpack": "Backpack",
+  "item.simplebackpacks.big_backpack": "Big Backpack",
+  "item.simplebackpacks.armored_backpack": "Armored Backpack",
   "item.simplebackpacks.ender_backpack": "Ender Backpack",
-  "item.simplebackpacks.armored_backpack": "Armored Backpack"
+  "item.simplebackpacks.shulker_backpack": "Shulker Backpack",
+  "enchantment.simplebackpacks.pocket_inventory": "Pocket Inventory",
+  "message.simplebackpacks.shulker_linked": "Linked to this shulker box",
+  "message.simplebackpacks.shulker_not_linked": "Not linked: sneak + right-click a shulker box",
+  "message.simplebackpacks.shulker_link_lost": "The linked shulker box is gone"
 }

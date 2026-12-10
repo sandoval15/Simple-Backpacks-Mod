@@ -4,6 +4,7 @@
     "simplebackpacks:backpack",
     "simplebackpacks:big_backpack",
     "simplebackpacks:armored_backpack",
-    "simplebackpacks:ender_backpack"
+    "simplebackpacks:ender_backpack",
+    "simplebackpacks:shulker_backpack"
   ]
 }

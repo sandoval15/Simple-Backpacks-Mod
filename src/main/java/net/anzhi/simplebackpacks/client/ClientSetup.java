@@ -3,6 +3,10 @@ package net.anzhi.simplebackpacks.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.anzhi.simplebackpacks.SimpleBackpacks;
 import net.anzhi.simplebackpacks.item.BackpackItem;
+import net.anzhi.simplebackpacks.menu.ArmoredBackpackMenu;
+import net.anzhi.simplebackpacks.menu.BackpackMenu;
+import net.anzhi.simplebackpacks.menu.EnderBackpackMenu;
+import net.anzhi.simplebackpacks.menu.ShulkerBackpackMenu;
 import net.anzhi.simplebackpacks.network.ModNetwork;
 import net.anzhi.simplebackpacks.network.OpenBackpackPacket;
 import net.anzhi.simplebackpacks.registry.ModItems;
@@ -31,7 +35,10 @@ public final class ClientSetup {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             event.enqueueWork(() -> {
-                MenuScreens.register(ModMenus.BACKPACK.get(), BackpackScreen::new);
+                MenuScreens.register(ModMenus.BACKPACK.get(), BackpackScreen<BackpackMenu>::new);
+                MenuScreens.register(ModMenus.ARMORED_BACKPACK.get(), BackpackScreen<ArmoredBackpackMenu>::new);
+                MenuScreens.register(ModMenus.ENDER_BACKPACK.get(), BackpackScreen<EnderBackpackMenu>::new);
+                MenuScreens.register(ModMenus.SHULKER_BACKPACK.get(), BackpackScreen<ShulkerBackpackMenu>::new);
                 ModItems.REGISTRY.getEntries().forEach(item -> {
                     if (item.get() instanceof BackpackItem) {
                         CuriosRendererRegistry.register(item.get(), BackpackRenderer::new);

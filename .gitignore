@@ -24,3 +24,8 @@ Thumbs.db
 
 # Forge
 crash-reports/
+# Claude
+CLAUDE.md
+
+# VS Code (genVSCodeRuns: rutas absolutas de esta máquina)
+.vscode/

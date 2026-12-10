@@ -1,0 +1,15 @@
+{
+  "item_group.simplebackpacks.backpacks": "Mochilas",
+  "subtitles.armadillosound": "",
+  "item.simplebackpacks.ravager_leather": "Cuero de devastador",
+  "key.simplebackpacks.open_backpack_button": "Abrir mochila",
+  "item.simplebackpacks.backpack": "Mochila",
+  "item.simplebackpacks.big_backpack": "Mochila grande",
+  "item.simplebackpacks.armored_backpack": "Mochila blindada",
+  "item.simplebackpacks.ender_backpack": "Mochila de ender",
+  "item.simplebackpacks.shulker_backpack": "Mochila de shulker",
+  "enchantment.simplebackpacks.pocket_inventory": "Inventario de bolsillo",
+  "message.simplebackpacks.shulker_linked": "Vinculada a esta caja de shulker",
+  "message.simplebackpacks.shulker_not_linked": "Sin vincular: agáchate y haz clic derecho en una caja de shulker",
+  "message.simplebackpacks.shulker_link_lost": "La caja de shulker vinculada ya no existe"
+}

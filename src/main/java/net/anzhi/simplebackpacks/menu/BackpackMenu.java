@@ -2,25 +2,29 @@ package net.anzhi.simplebackpacks.menu;
 
 import net.anzhi.simplebackpacks.item.BackpackItem;
 import net.anzhi.simplebackpacks.item.BackpackType;
-import net.anzhi.simplebackpacks.registry.ModMenus;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 
+/**
+ * Menu of a backpack whose slots form a plain 9-wide grid (basic and big backpacks).
+ * Backpacks with another layout extend it and override {@link #addContainerSlots}.
+ */
 public class BackpackMenu extends AbstractContainerMenu {
-    private static final int SLOT_SIZE = 18;
-    private static final int LEFT = 8;
-    private static final int TOP = 18;
+    protected static final int SLOT_SIZE = 18;
+    protected static final int LEFT = 8;
+    protected static final int TOP = 18;
 
     /** Where the opened backpack is. */
     public enum Source {
@@ -42,6 +46,11 @@ public class BackpackMenu extends AbstractContainerMenu {
         }
     }
 
+    @FunctionalInterface
+    public interface Factory<M extends BackpackMenu> {
+        M create(int id, Inventory playerInventory, ItemStack backpack, Source source, BackpackType type, IItemHandler inventory);
+    }
+
     private final ItemStack backpack;
     private final Source source;
     private final BackpackType type;
@@ -52,25 +61,31 @@ public class BackpackMenu extends AbstractContainerMenu {
         buf.writeEnum(source);
     }
 
-    /** Client side: the backpack is looked up from the source sent by the server. */
-    public static BackpackMenu fromNetwork(int id, Inventory playerInventory, FriendlyByteBuf buf) {
-        BackpackType type = buf.readEnum(BackpackType.class);
-        Source source = buf.readEnum(Source.class);
-        return new BackpackMenu(id, playerInventory, source.locate(playerInventory.player), source, type);
+    /**
+     * Client side: the backpack is looked up from the source sent by the server. The client never
+     * sees the real inventory: it gets an empty one of the same size that the menu sync fills.
+     */
+    public static <M extends BackpackMenu> MenuType<M> menuType(Factory<M> factory) {
+        return IForgeMenuType.create((id, playerInventory, buf) -> {
+            BackpackType type = buf.readEnum(BackpackType.class);
+            Source source = buf.readEnum(Source.class);
+            return factory.create(id, playerInventory, source.locate(playerInventory.player), source, type,
+                    new ItemStackHandler(type.slots()));
+        });
     }
 
-    public BackpackMenu(int id, Inventory playerInventory, ItemStack backpack, Source source, BackpackType type) {
-        super(ModMenus.BACKPACK.get(), id);
+    /**
+     * Subclasses must not rely on their own fields inside {@link #addContainerSlots}:
+     * it runs from this constructor, before they are initialized.
+     */
+    public BackpackMenu(MenuType<?> menuType, int id, Inventory playerInventory, ItemStack backpack, Source source,
+                        BackpackType type, IItemHandler inventory) {
+        super(menuType, id);
         this.backpack = backpack;
         this.source = source;
         this.type = type;
 
-        IItemHandler inventory = backpack.getCapability(ForgeCapabilities.ITEM_HANDLER)
-                .orElseGet(() -> new ItemStackHandler(type.slots()));
-        addBackpackSlots(inventory);
-        if (type == BackpackType.ENDER) {
-            addEnderChestSlots(playerInventory.player);
-        }
+        addContainerSlots(inventory, playerInventory.player);
         this.containerSlots = slots.size();
         addPlayerInventory(playerInventory);
 
@@ -81,30 +96,16 @@ public class BackpackMenu extends AbstractContainerMenu {
         return type;
     }
 
-    private void addBackpackSlots(IItemHandler inventory) {
-        if (type == BackpackType.ARMORED) {
-            // Rounded shape: 7, 8, 9, 8, 7 slots per row, centered.
-            int[] rowSizes = {7, 8, 9, 8, 7};
-            int index = 0;
-            for (int row = 0; row < rowSizes.length; row++) {
-                int indent = (9 - rowSizes[row]) * SLOT_SIZE / 2;
-                for (int col = 0; col < rowSizes[row]; col++) {
-                    addSlot(new BackpackSlot(inventory, index++, LEFT + indent + col * SLOT_SIZE, TOP + row * SLOT_SIZE));
-                }
-            }
-            return;
-        }
+    /** Adds every slot that isn't the player's inventory. Shift-click moves items between these and the player's. */
+    protected void addContainerSlots(IItemHandler inventory, Player player) {
         for (int i = 0; i < type.slots(); i++) {
-            addSlot(new BackpackSlot(inventory, i, LEFT + (i % 9) * SLOT_SIZE, TOP + (i / 9) * SLOT_SIZE));
+            addSlot(createSlot(inventory, i, LEFT + (i % 9) * SLOT_SIZE, TOP + (i / 9) * SLOT_SIZE));
         }
     }
 
-    private void addEnderChestSlots(Player player) {
-        int firstRow = type.slots() / 9;
-        for (int i = 0; i < BackpackType.ENDER_CHEST_SLOTS; i++) {
-            addSlot(new Slot(player.getEnderChestInventory(), i,
-                    LEFT + (i % 9) * SLOT_SIZE, TOP + (firstRow + i / 9) * SLOT_SIZE));
-        }
+    /** A slot of the backpack's own inventory. Called from the constructor, like addContainerSlots. */
+    protected Slot createSlot(IItemHandler inventory, int index, int x, int y) {
+        return new BackpackSlot(inventory, index, x, y);
     }
 
     private void addPlayerInventory(Inventory playerInventory) {

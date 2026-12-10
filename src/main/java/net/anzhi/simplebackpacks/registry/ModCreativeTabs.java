@@ -18,6 +18,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.BIG_BACKPACK.get());
                 output.accept(ModItems.ARMORED_BACKPACK.get());
                 output.accept(ModItems.ENDER_BACKPACK.get());
+                output.accept(ModItems.SHULKER_BACKPACK.get());
                 output.accept(ModItems.RAVAGER_LEATHER.get());
             })
             .build());

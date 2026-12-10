@@ -2,10 +2,14 @@ package net.anzhi.simplebackpacks.item;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
+import net.anzhi.simplebackpacks.menu.ArmoredBackpackMenu;
+import net.anzhi.simplebackpacks.menu.BackpackMenu;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.items.IItemHandler;
 import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.UUID;
@@ -17,6 +21,11 @@ public class ArmoredBackpackItem extends BackpackItem {
 
     public ArmoredBackpackItem() {
         super(BackpackType.ARMORED);
+    }
+
+    @Override
+    protected BackpackMenu createMenu(int id, Inventory playerInventory, ItemStack stack, BackpackMenu.Source source, IItemHandler inventory) {
+        return new ArmoredBackpackMenu(id, playerInventory, stack, source, inventory);
     }
 
     @Override
