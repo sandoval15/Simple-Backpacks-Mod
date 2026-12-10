@@ -19,8 +19,8 @@ public enum BackpackType {
     /** 27 slots of its own; EnderBackpackMenu adds the player's ender chest. */
     ENDER(27, "mochila_ender", "enderbackpack_texture", "guienderbackpack", 223, 141, 1.05,
             () -> SoundEvents.ENDER_CHEST_OPEN, 0.25F),
-    /** Holds nothing itself: shows the 27 slots of its linked shulker box. Placeholder art: the basic backpack's. */
-    SHULKER(27, "mochila_basic", "backpack_texture", "guibackpack", 168, 86, 1.0,
+    /** Holds nothing itself: shows the 27 slots of its linked shulker box. Uses the basic backpack's GUI. */
+    SHULKER(27, "mochila_shulker", "shulkerbackpack_texture", "guibackpack", 168, 86, 1.05,
             () -> SoundEvents.SHULKER_BOX_OPEN, 0.5F);
 
     private final int slots;
