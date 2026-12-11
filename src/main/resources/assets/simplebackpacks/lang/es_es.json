@@ -11,5 +11,6 @@
   "enchantment.simplebackpacks.pocket_inventory": "Inventario de bolsillo",
   "message.simplebackpacks.shulker_linked": "Vinculada a esta caja de shulker",
   "message.simplebackpacks.shulker_not_linked": "Sin vincular: agáchate y haz clic derecho en una caja de shulker",
-  "message.simplebackpacks.shulker_link_lost": "La caja de shulker vinculada ya no existe"
+  "message.simplebackpacks.shulker_link_lost": "La caja de shulker vinculada ya no existe",
+  "message.simplebackpacks.shulker_no_back_slot": "Sin espacio en la espalda: se ha desvinculado de la caja de shulker"
 }

@@ -12,6 +12,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -27,6 +28,7 @@ import java.util.UUID;
 /**
  * Holds nothing itself: it opens the shulker box it is linked to (sneak + right-click on one),
  * in any dimension, loading its chunk while in use. Breaking the shulker breaks the link.
+ * Being linked counts as being full: without Pocket Inventory it goes on the back and stays there.
  */
 public class ShulkerBackpackItem extends BackpackItem {
     public ShulkerBackpackItem() {
@@ -84,16 +86,40 @@ public class ShulkerBackpackItem extends BackpackItem {
             return null;
         }
         ShulkerChunkLoader.load(level, new ChunkPos(target.pos()));
-        if (!(level.getBlockEntity(target.pos()) instanceof ShulkerBoxBlockEntity shulker)) {
-            return null;
-        }
-        boolean sameShulker = ShulkerLink.of(shulker).map(link -> target.shulkerId().equals(link.id())).orElse(false);
-        return sameShulker ? shulker : null;
+        return isSameShulker(level, target) ? (ShulkerBoxBlockEntity) level.getBlockEntity(target.pos()) : null;
     }
 
-    /** Its items are in the shulker: it can always be carried and unequipped. */
+    private static boolean isSameShulker(ServerLevel level, ShulkerTarget target) {
+        return level.getBlockEntity(target.pos()) instanceof ShulkerBoxBlockEntity shulker
+                && ShulkerLink.of(shulker).map(link -> target.shulkerId().equals(link.id())).orElse(false);
+    }
+
+    /**
+     * Linked counts as full. The link is dropped here if its shulker's chunk is loaded and the shulker
+     * is gone; an unloaded one is checked when the backpack is opened.
+     */
     @Override
     protected boolean hasContents(MinecraftServer server, ItemStack stack) {
-        return false;
+        UUID id = getId(stack);
+        BackpackStorage storage = BackpackStorage.get(server);
+        ShulkerTarget target = id == null ? null : storage.shulkerLink(id);
+        if (target == null) {
+            return false;
+        }
+        ServerLevel level = server.getLevel(target.dimension());
+        if (level == null || (level.isLoaded(target.pos()) && !isSameShulker(level, target))) {
+            storage.unlink(id);
+            return false;
+        }
+        return true;
+    }
+
+    /** No room on the back: instead of dropping anything, the backpack forgets its shulker. */
+    @Override
+    protected void emptyForInventory(MinecraftServer server, LivingEntity entity, ItemStack stack, UUID id) {
+        BackpackStorage.get(server).unlink(id);
+        if (entity instanceof Player player) {
+            player.displayClientMessage(Component.translatable("message.simplebackpacks.shulker_no_back_slot"), true);
+        }
     }
 }

@@ -11,5 +11,6 @@
   "enchantment.simplebackpacks.pocket_inventory": "Pocket Inventory",
   "message.simplebackpacks.shulker_linked": "Linked to this shulker box",
   "message.simplebackpacks.shulker_not_linked": "Not linked: sneak + right-click a shulker box",
-  "message.simplebackpacks.shulker_link_lost": "The linked shulker box is gone"
+  "message.simplebackpacks.shulker_link_lost": "The linked shulker box is gone",
+  "message.simplebackpacks.shulker_no_back_slot": "No room on your back: unlinked from the shulker box"
 }

@@ -151,16 +151,21 @@ public class BackpackItem extends Item implements ICurioItem, GeoItem {
         if (tryEquip(living, stack)) {
             return;
         }
+        emptyForInventory(server, living, stack, id);
+        syncFilledFlag(stack, false);
+    }
+
+    /** Server side: a full backpack is in the inventory and the back slot is taken. Drops its contents. */
+    protected void emptyForInventory(MinecraftServer server, LivingEntity entity, ItemStack stack, UUID id) {
         IItemHandler inventory = BackpackStorage.get(server).inventory(id, type.slots());
         for (int i = 0; i < inventory.getSlots(); i++) {
             ItemStack content = inventory.extractItem(i, Integer.MAX_VALUE, false);
             if (!content.isEmpty()) {
-                ItemEntity drop = new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), content);
+                ItemEntity drop = new ItemEntity(entity.level(), entity.getX(), entity.getY(), entity.getZ(), content);
                 drop.setPickUpDelay(10);
-                level.addFreshEntity(drop);
+                entity.level().addFreshEntity(drop);
             }
         }
-        syncFilledFlag(stack, false);
     }
 
     /** Burnt, blown up, despawned...: the contents drop where the backpack was, and its storage is freed. */
